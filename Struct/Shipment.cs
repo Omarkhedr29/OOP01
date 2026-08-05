@@ -75,7 +75,14 @@ namespace OOP01.Struct
             DeliveryFee = _deliveryFee;
             Destination = _destination;
         }
-        public Shipment(string _trackingCode) : this(_trackingCode, "Unknown", 1, 50, new DeliveryAddress()) { }
+        public Shipment(string _trackingCode) 
+        {
+            TrackingCode = "DEFAULT_CODE";
+            Description = "Unknown";
+            Weight = 1;
+            DeliveryFee = 50m;
+            TrackingCode = _trackingCode;
+        }
 
         public void UpdateDeliveryFee(decimal newFee)
         {
