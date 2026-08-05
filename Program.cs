@@ -1,4 +1,11 @@
-﻿using System.Security.Principal;
+﻿using Microsoft.VisualBasic;
+using OOP01.Struct;
+using System.Diagnostics;
+using System.Net;
+using System.Security.Principal;
+using System.Threading.Channels;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace OOP01
 {
@@ -26,7 +33,29 @@ namespace OOP01
             // sol : Enable Validation (get) - Data Hiding (private) - Read-Only Access (set)
             #endregion
 
+            //Part 02 : Practical
 
+            //User Story: You are building a simple Smart Delivery Management System for a delivery company.The system man - ages shipment data, delivery addresses, prices, and shipment searching.Build it as a Console Application that reads data from the user and prints shipment information.
+
+            //What you need to build :
+
+            #region DeliveryAddress
+            //1.Create a DeliveryAddress struct with :
+            //  •	City of type string.
+            //  •	Street of type string.
+            //  •	BuildingNumber of type int.
+            //  •	A constructor that initializes all fields.
+            //  •	A GetFullAddress() method that returns the complete address as one string.
+            //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that the original did not change.
+
+            //DeliveryAddress myAddress01 = new DeliveryAddress("New York", "5th Avenue", 123);
+            //DeliveryAddress myAddress02 = myAddress01;
+            //myAddress01.city = "kafr El Sheikh";
+            //myAddress02.street = "1st Street";
+            //myAddress02.buildingNumber = 456;
+            //Console.WriteLine("Original Address: " + myAddress01.GetFullAddress());
+            //Console.WriteLine("Copied Address: " + myAddress02.GetFullAddress());
+            #endregion
         }
     }
 }
