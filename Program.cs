@@ -56,6 +56,8 @@ namespace OOP01
             //Console.WriteLine("Original Address: " + myAddress01.GetFullAddress());
             //Console.WriteLine("Copied Address: " + myAddress02.GetFullAddress());
             #endregion
+
+
         }
     }
 }
