@@ -16,7 +16,17 @@ namespace OOP01
             // sol : If one variable modifies the object, the other variable will see the change because both variables refer to the same object in memory since Customer is a reference type
             #endregion
 
-            
+            #region Question02
+            //a) Identify at least three problems with this design from an encapsulation perspective.
+            // sol : 1 - No Validation: Anyone can assign invalid values
+            //       2 - No Data Protection: Fields are public, meaning they can be modified directly from anywhere
+            //       3 - No Read-Only Option: You cannot make these fields read-only for outside code
+
+            //b) How can private fields and public properties improve this design?
+            // sol : Enable Validation (get) - Data Hiding (private) - Read-Only Access (set)
+            #endregion
+
+
         }
     }
 }
