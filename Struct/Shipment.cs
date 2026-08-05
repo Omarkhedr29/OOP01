@@ -10,7 +10,7 @@ namespace OOP01.Struct
         private string description;
         private double weight;
         private double deliveryFee;
-        public DeliveryAddress destination { get; set; }
+        public DeliveryAddress Destination { get; set; }
 
         public string TrackingCode { 
             get => trackingCode;
@@ -55,6 +55,20 @@ namespace OOP01.Struct
             get => deliveryFee * (weight * 5);
         }
 
+        public Shipment(string _trackingCode, string _description, double _weight, double _deliveryFee, DeliveryAddress _destination)
+        {
+            TrackingCode = "DEFAULT_CODE";
+            Description = "Unknown";
+            Weight = 1;
+            DeliveryFee = 50;
 
+
+            TrackingCode = _trackingCode;
+            Description = _description;
+            Weight = _weight;
+            DeliveryFee = _deliveryFee;
+            Destination = _destination;
+        }
+        public Shipment(string _trackingCode) : this( _trackingCode , "Unknown" , 1 , 50 , new DeliveryAddress()){}
     }
 }
