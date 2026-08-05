@@ -9,58 +9,64 @@ namespace OOP01.Struct
         private string trackingCode;
         private string description;
         private double weight;
-        private double deliveryFee;
+        private decimal deliveryFee;
         public DeliveryAddress Destination { get; set; }
 
-        public string TrackingCode { 
+        public string TrackingCode
+        {
             get => trackingCode;
             private set
             {
-                if(!String.IsNullOrEmpty(value)) {
+                if (!String.IsNullOrEmpty(value))
+                {
                     trackingCode = value;
                 }
             }
         }
         public string Description
-        { 
+        {
             get => description;
             set
             {
-                if(!String.IsNullOrEmpty(value)) {
+                if (!String.IsNullOrEmpty(value))
+                {
                     description = value;
                 }
             }
         }
         public double Weight
-        { 
+        {
             get => weight;
             set
             {
-                if(value > 0) {
+                if (value > 0)
+                {
                     weight = value;
                 }
             }
         }
-        public double DeliveryFee
-        { 
+        public decimal DeliveryFee
+        {
             get => deliveryFee;
             private set
             {
-                if(value > 0) {
+                if (value > 0)
+                {
                     deliveryFee = value;
                 }
             }
         }
-        public double EstimatedCost {
-            get => deliveryFee * (weight * 5);
+        public decimal EstimatedCost
+        {
+            get { return deliveryFee + (decimal)(weight * 5); }
         }
 
-        public Shipment(string _trackingCode, string _description, double _weight, double _deliveryFee, DeliveryAddress _destination)
+        public Shipment(string _trackingCode, string _description, double _weight, decimal _deliveryFee, DeliveryAddress _destination)
         {
             TrackingCode = "DEFAULT_CODE";
             Description = "Unknown";
             Weight = 1;
-            DeliveryFee = 50;
+            DeliveryFee = 50m;
 
 
             TrackingCode = _trackingCode;
@@ -69,6 +75,26 @@ namespace OOP01.Struct
             DeliveryFee = _deliveryFee;
             Destination = _destination;
         }
-        public Shipment(string _trackingCode) : this( _trackingCode , "Unknown" , 1 , 50 , new DeliveryAddress()){}
+        public Shipment(string _trackingCode) : this(_trackingCode, "Unknown", 1, 50, new DeliveryAddress()) { }
+
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if(newFee > 0)
+            {
+                DeliveryFee = newFee;
+            }
+        }
+
+        public void PrintShipment()
+        {
+            Console.WriteLine("=== Shipment Details ===");
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight} kg");
+            Console.WriteLine($"Delivery Fee: ${DeliveryFee}");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+            Console.WriteLine($"Estimated Cost: ${EstimatedCost}");
+            Console.WriteLine("========================");
+        }
     }
 }
